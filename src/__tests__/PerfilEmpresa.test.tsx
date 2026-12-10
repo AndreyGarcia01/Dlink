@@ -50,6 +50,33 @@ describe("Perfil da empresa", () => {
     expect(window.alert).toHaveBeenCalledWith("Perfil da empresa salvo com sucesso!");
   });
 
+  it("mostra a inicial da empresa no lugar da foto, como no perfil do candidato", async () => {
+    const user = userEvent.setup();
+    render(<PerfilEmpresa />);
+
+    const razao = await screen.findByLabelText("Razão social *");
+    expect(screen.getByText("L")).toHaveClass("perfil-avatar");
+
+    await user.clear(razao);
+    await user.type(razao, "Beta Tecnologia");
+    expect(screen.getByText("B")).toHaveClass("perfil-avatar");
+    expect(screen.queryByText(/Upload de logo/)).not.toBeInTheDocument();
+  });
+
+  it("avisa o painel do novo nome depois de salvar", async () => {
+    put.mockResolvedValue({ data: {} });
+    const onUpdateName = vi.fn();
+    const user = userEvent.setup();
+    render(<PerfilEmpresa onUpdateName={onUpdateName} />);
+
+    const razao = await screen.findByLabelText("Razão social *");
+    await user.clear(razao);
+    await user.type(razao, "Loja Y");
+    await user.click(screen.getByRole("button", { name: "Salvar alterações" }));
+
+    expect(onUpdateName).toHaveBeenCalledWith("Loja Y");
+  });
+
   it("avisa quando não consegue salvar", async () => {
     put.mockRejectedValue(new Error("Network Error"));
     const user = userEvent.setup();

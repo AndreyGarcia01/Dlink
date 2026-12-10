@@ -95,6 +95,8 @@ describe("App", () => {
     expect(
       screen.queryByRole("button", { name: "Entrar" }),
     ).not.toBeInTheDocument();
+    // o menu lateral da empresa mostra o nome e o e-mail, igual ao do candidato
+    expect(screen.getByText("maria@email.com")).toBeInTheDocument();
   });
 
   it("depois do login, empresa vai para o painel da empresa", async () => {

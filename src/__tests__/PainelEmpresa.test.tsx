@@ -59,6 +59,21 @@ function renderPainel() {
 }
 
 describe("Painel da empresa", () => {
+  it("mostra a inicial, o nome e o e-mail da empresa no menu lateral", async () => {
+    render(
+      <PainelEmpresa
+        userName="Loja X"
+        userEmail="rh@lojax.com"
+        onLogout={vi.fn()}
+      />,
+    );
+    await screen.findByText("Auxiliar Administrativo");
+
+    expect(screen.getByText("L")).toHaveClass("sidebar-avatar");
+    expect(screen.getByText("Loja X")).toHaveClass("sidebar-user-name");
+    expect(screen.getByText("rh@lojax.com")).toHaveClass("sidebar-user-email");
+  });
+
   it("lista as vagas da empresa com o número de candidatos", async () => {
     renderPainel();
 
