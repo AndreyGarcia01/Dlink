@@ -113,7 +113,14 @@ function App() {
     }
 
     if (view === "company_dashboard") {
-      return <PainelEmpresa onLogout={handleLogout} />;
+      return (
+        <PainelEmpresa
+          userName={userName}
+          userEmail={userEmail}
+          onLogout={handleLogout}
+          onUpdateName={atualizarNome}
+        />
+      );
     }
 
     return (

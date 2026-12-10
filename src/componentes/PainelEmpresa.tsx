@@ -22,7 +22,10 @@ const AREAS = [
 ];
 
 interface PainelEmpresaProps {
+  userName?: string;
+  userEmail?: string;
   onLogout: () => void;
+  onUpdateName?: (name: string) => void;
 }
 
 interface Job {
@@ -58,7 +61,13 @@ interface Application {
   };
 }
 
-function PainelEmpresa({ onLogout }: PainelEmpresaProps) {
+function PainelEmpresa({
+  userName = "",
+  userEmail = "",
+  onLogout,
+  onUpdateName,
+}: PainelEmpresaProps) {
+  const initial = userName.charAt(0).toUpperCase() || "E";
   const [activeTab, setActiveTab] = useState<
     "vagas" | "criar" | "candidatos" | "perfil"
   >("vagas");
@@ -262,6 +271,13 @@ function PainelEmpresa({ onLogout }: PainelEmpresaProps) {
         </nav>
 
         <div className="sidebar-footer">
+          <div className="sidebar-user">
+            <div className="sidebar-avatar">{initial}</div>
+            <div>
+              <div className="sidebar-user-name">{userName}</div>
+              <div className="sidebar-user-email">{userEmail}</div>
+            </div>
+          </div>
           <button className="sidebar-logout" onClick={onLogout}>
             Sair
           </button>
@@ -659,7 +675,9 @@ function PainelEmpresa({ onLogout }: PainelEmpresaProps) {
         )}
 
         {}
-        {activeTab === "perfil" && <PerfilEmpresa />}
+        {activeTab === "perfil" && (
+          <PerfilEmpresa onUpdateName={onUpdateName} />
+        )}
       </main>
     </div>
   );
