@@ -1028,24 +1028,66 @@ header {
   margin-top: 10px;
 }
 
+/* Menu ☰ do celular: escondido no computador */
+.menu-toggle {
+  display: none;
+}
+
+/* Celular em pé: a barra lateral vira uma barra no topo com o botão ☰.
+   As opções (e o "Sair") só aparecem quando o menu está aberto. */
 @media (max-width: 760px) {
   .dashboard-layout {
     flex-direction: column;
   }
   .dashboard-sidebar {
     width: 100%;
-    flex-direction: row;
+    padding: 12px 16px;
+    border-right: none;
+    border-bottom: 1px solid var(--line);
+    position: sticky;
+    top: 0;
+    z-index: 20;
+  }
+  .sidebar-logo {
+    padding: 0;
+  }
+  .menu-toggle {
+    display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: center;
+    margin-left: auto;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--white);
+    color: var(--ink);
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
   }
-  .sidebar-nav {
-    flex-direction: row;
-  }
+  .sidebar-nav,
   .sidebar-footer {
     display: none;
   }
+  .dashboard-sidebar.menu-aberto .sidebar-nav {
+    display: flex;
+    margin-top: 12px;
+  }
+  .dashboard-sidebar.menu-aberto .sidebar-footer {
+    display: block;
+    margin-top: 12px;
+  }
   .dashboard-main {
     padding: 24px 20px;
+  }
+  /* Busca: o campo encolhe para o botão Filtros caber na tela */
+  .search-box {
+    min-width: 0;
+  }
+  .search-box input {
+    min-width: 0;
+    width: 100%;
   }
 }
 

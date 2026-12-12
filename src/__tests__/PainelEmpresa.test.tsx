@@ -278,3 +278,47 @@ describe("Painel da empresa", () => {
     ).toBeInTheDocument();
   });
 });
+
+describe("PainelEmpresa — menu ☰ do celular", () => {
+  it("abre e fecha o menu pelo botão ☰", async () => {
+    const { user } = renderPainel();
+    await screen.findByText("Auxiliar Administrativo");
+
+    const botao = screen.getByRole("button", { name: "Abrir menu" });
+    expect(botao).toHaveAttribute("aria-expanded", "false");
+
+    await user.click(botao);
+    expect(botao).toHaveAttribute("aria-expanded", "true");
+    expect(botao).toHaveAccessibleName("Fechar menu");
+    expect(botao.closest("aside")).toHaveClass("menu-aberto");
+
+    await user.click(botao);
+    expect(botao).toHaveAttribute("aria-expanded", "false");
+  });
+
+  it("escolher uma opção troca de tela e fecha o menu", async () => {
+    const { user } = renderPainel();
+    await screen.findByText("Auxiliar Administrativo");
+    const botao = screen.getByRole("button", { name: "Abrir menu" });
+
+    await user.click(botao);
+    await user.click(
+      screen.getByRole("button", { name: "Publicar Nova Vaga" }),
+    );
+    expect(botao).toHaveAttribute("aria-expanded", "false");
+    expect(
+      screen.getByRole("heading", { name: "Publicar Nova Vaga" }),
+    ).toBeInTheDocument();
+
+    await user.click(botao);
+    await user.click(screen.getByRole("button", { name: "Meu Perfil" }));
+    expect(botao).toHaveAttribute("aria-expanded", "false");
+
+    await user.click(botao);
+    await user.click(screen.getByRole("button", { name: "Minhas Vagas" }));
+    expect(botao).toHaveAttribute("aria-expanded", "false");
+    expect(
+      await screen.findByRole("heading", { name: "Minhas Vagas" }),
+    ).toBeInTheDocument();
+  });
+});

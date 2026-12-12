@@ -72,6 +72,8 @@ function PainelEmpresa({
     "vagas" | "criar" | "candidatos" | "perfil"
   >("vagas");
 
+  const [menuAberto, setMenuAberto] = useState(false);
+
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
   const [requirements, setRequirements] = useState("");
@@ -242,28 +244,46 @@ function PainelEmpresa({
 
   return (
     <div className="dashboard-layout">
-      <aside className="dashboard-sidebar">
+      <aside className={`dashboard-sidebar ${menuAberto ? "menu-aberto" : ""}`}>
         <div className="sidebar-logo">
           <div className="mini-logo">D</div>
           <span className="mini-logo-text">D-Link</span>
+          <button
+            type="button"
+            className="menu-toggle"
+            aria-label={menuAberto ? "Fechar menu" : "Abrir menu"}
+            aria-expanded={menuAberto}
+            onClick={() => setMenuAberto(!menuAberto)}
+          >
+            ☰
+          </button>
         </div>
 
         <nav className="sidebar-nav">
           <button
             className={`nav-item ${activeTab === "vagas" ? "active" : ""}`}
-            onClick={() => setActiveTab("vagas")}
+            onClick={() => {
+              setActiveTab("vagas");
+              setMenuAberto(false);
+            }}
           >
             Minhas Vagas
           </button>
           <button
             className={`nav-item ${activeTab === "criar" ? "active" : ""}`}
-            onClick={novaVaga}
+            onClick={() => {
+              novaVaga();
+              setMenuAberto(false);
+            }}
           >
             Publicar Nova Vaga
           </button>
           <button
             className={`nav-item ${activeTab === "perfil" ? "active" : ""}`}
-            onClick={() => setActiveTab("perfil")}
+            onClick={() => {
+              setActiveTab("perfil");
+              setMenuAberto(false);
+            }}
           >
             Meu Perfil
           </button>
