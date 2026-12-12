@@ -1,7 +1,11 @@
 import { useState, useEffect } from "react";
 import { api } from "../services/api";
 
-function PerfilEmpresa() {
+interface PerfilEmpresaProps {
+  onUpdateName?: (name: string) => void;
+}
+
+function PerfilEmpresa({ onUpdateName }: PerfilEmpresaProps) {
   const [razaoSocial, setRazaoSocial] = useState("");
   const [cnpj, setCnpj] = useState("");
   const [setor, setSetor] = useState("");
@@ -38,6 +42,7 @@ function PerfilEmpresa() {
         sector: setor,
         companyDescription: descricao,
       });
+      onUpdateName?.(razaoSocial);
       alert("Perfil da empresa salvo com sucesso!");
     } catch {
       alert("Erro ao salvar o perfil da empresa.");

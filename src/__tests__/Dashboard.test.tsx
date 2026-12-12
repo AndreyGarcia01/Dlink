@@ -19,7 +19,9 @@ const vagas = [
     category: "TI",
     requirements: "React",
     company: { name: "Tech SC" },
-    accessibilities: [{ resource: "Intérprete de Libras", status: "available" }],
+    accessibilities: [
+      { resource: "Intérprete de Libras", status: "available" },
+    ],
     applications: [],
   },
   {
@@ -30,7 +32,9 @@ const vagas = [
     workRegion: "Presencial",
     category: "Administração",
     company: { name: "Loja X" },
-    accessibilities: [{ resource: "Intérprete de Libras", status: "in_progress" }],
+    accessibilities: [
+      { resource: "Intérprete de Libras", status: "in_progress" },
+    ],
     applications: [{ id: "a1" }],
   },
 ];
@@ -58,7 +62,9 @@ describe("Dashboard do candidato — busca e filtros (RF14/RF16)", () => {
   it("mostra todas as vagas e marca a que já tem candidatura", async () => {
     renderDashboard();
 
-    expect(await screen.findByText("Desenvolvedor Front-end")).toBeInTheDocument();
+    expect(
+      await screen.findByText("Desenvolvedor Front-end"),
+    ).toBeInTheDocument();
     expect(screen.getByText("Auxiliar Administrativo")).toBeInTheDocument();
     expect(screen.getByText("2 vagas encontradas")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /Candidatado/ })).toBeDisabled();
@@ -71,7 +77,9 @@ describe("Dashboard do candidato — busca e filtros (RF14/RF16)", () => {
     await user.type(screen.getByLabelText("Buscar vagas"), "react");
 
     expect(screen.getByText("1 vagas encontradas")).toBeInTheDocument();
-    expect(screen.queryByText("Auxiliar Administrativo")).not.toBeInTheDocument();
+    expect(
+      screen.queryByText("Auxiliar Administrativo"),
+    ).not.toBeInTheDocument();
   });
 
   it("abre os filtros e filtra por localidade", async () => {
@@ -80,10 +88,15 @@ describe("Dashboard do candidato — busca e filtros (RF14/RF16)", () => {
 
     await user.click(screen.getByRole("button", { name: /Filtros/ }));
     const painel = document.getElementById("painel-filtros")!;
-    await user.selectOptions(within(painel).getByLabelText("Localidade"), "Blumenau");
+    await user.selectOptions(
+      within(painel).getByLabelText("Localidade"),
+      "Blumenau",
+    );
 
     expect(screen.getByText("Auxiliar Administrativo")).toBeInTheDocument();
-    expect(screen.queryByText("Desenvolvedor Front-end")).not.toBeInTheDocument();
+    expect(
+      screen.queryByText("Desenvolvedor Front-end"),
+    ).not.toBeInTheDocument();
   });
 
   it("mostra estado vazio e limpa os filtros", async () => {
@@ -91,7 +104,9 @@ describe("Dashboard do candidato — busca e filtros (RF14/RF16)", () => {
     await screen.findByText("Desenvolvedor Front-end");
 
     await user.type(screen.getByLabelText("Buscar vagas"), "astronauta");
-    expect(screen.getByText("Nenhuma vaga com esses filtros")).toBeInTheDocument();
+    expect(
+      screen.getByText("Nenhuma vaga com esses filtros"),
+    ).toBeInTheDocument();
 
     await user.click(screen.getByRole("button", { name: "Limpar filtros" }));
     expect(screen.getByText("2 vagas encontradas")).toBeInTheDocument();
@@ -108,16 +123,19 @@ describe("Dashboard do candidato — busca e filtros (RF14/RF16)", () => {
       "Intérprete de Libras",
     );
 
-    // a vaga com intérprete "em implantação" não entra no filtro
     expect(screen.getByText("Desenvolvedor Front-end")).toBeInTheDocument();
-    expect(screen.queryByText("Auxiliar Administrativo")).not.toBeInTheDocument();
+    expect(
+      screen.queryByText("Auxiliar Administrativo"),
+    ).not.toBeInTheDocument();
   });
 
   it("mostra requisitos e recursos de acessibilidade no card (RF15)", async () => {
     renderDashboard();
 
     expect(await screen.findByText("React")).toBeInTheDocument();
-    expect(screen.getByText(/Intérprete de Libras \(em implantação\)/)).toBeInTheDocument();
+    expect(
+      screen.getByText(/Intérprete de Libras \(em implantação\)/),
+    ).toBeInTheDocument();
   });
 
   it("abre a aba Meus Direitos (RF22)", async () => {
@@ -139,8 +157,12 @@ describe("Dashboard do candidato — busca e filtros (RF14/RF16)", () => {
 
     await user.click(screen.getByRole("button", { name: "Candidatar-se" }));
 
-    expect(api.post).toHaveBeenCalledWith("/jobs/j1/apply", { requiresInterpreter: true });
-    expect(await screen.findAllByRole("button", { name: /Candidatado/ })).toHaveLength(2);
+    expect(api.post).toHaveBeenCalledWith("/jobs/j1/apply", {
+      requiresInterpreter: true,
+    });
+    expect(
+      await screen.findAllByRole("button", { name: /Candidatado/ }),
+    ).toHaveLength(2);
   });
 
   it("mostra o erro do backend ao se candidatar", async () => {
@@ -148,7 +170,9 @@ describe("Dashboard do candidato — busca e filtros (RF14/RF16)", () => {
     const alerta = vi.spyOn(window, "alert").mockImplementation(() => {});
     vi.mocked(api.post).mockRejectedValue(
       new AxiosError("Erro", "ERR", undefined, undefined, {
-        data: { error: "Esta vaga foi encerrada e não recebe mais candidaturas." },
+        data: {
+          error: "Esta vaga foi encerrada e não recebe mais candidaturas.",
+        },
         status: 400,
         statusText: "Bad Request",
         headers: {},
@@ -172,8 +196,16 @@ describe("Dashboard do candidato — busca e filtros (RF14/RF16)", () => {
           ? vagas
           : url === "/applications/me"
             ? [
-                { id: "a1", status: "approved", job: { title: "Dev", company: { name: "Tech SC" } } },
-                { id: "a2", status: "pending", job: { title: "Suporte", company: { name: "Loja X" } } },
+                {
+                  id: "a1",
+                  status: "approved",
+                  job: { title: "Dev", company: { name: "Tech SC" } },
+                },
+                {
+                  id: "a2",
+                  status: "pending",
+                  job: { title: "Suporte", company: { name: "Loja X" } },
+                },
               ]
             : [],
     }));
@@ -184,5 +216,42 @@ describe("Dashboard do candidato — busca e filtros (RF14/RF16)", () => {
 
     expect(screen.getByText(/Aprovado/)).toBeInTheDocument();
     expect(screen.getByText(/Em análise/)).toBeInTheDocument();
+  });
+});
+
+describe("Dashboard do candidato — menu ☰ do celular", () => {
+  it("abre e fecha o menu pelo botão ☰", async () => {
+    const user = renderDashboard();
+    await screen.findByText("Desenvolvedor Front-end");
+
+    const botao = screen.getByRole("button", { name: "Abrir menu" });
+    expect(botao).toHaveAttribute("aria-expanded", "false");
+
+    await user.click(botao);
+    expect(botao).toHaveAttribute("aria-expanded", "true");
+    expect(botao).toHaveAccessibleName("Fechar menu");
+    expect(botao.closest("aside")).toHaveClass("menu-aberto");
+
+    await user.click(botao);
+    expect(botao).toHaveAttribute("aria-expanded", "false");
+    expect(botao.closest("aside")).not.toHaveClass("menu-aberto");
+  });
+
+  it("escolher uma opção troca de aba e fecha o menu", async () => {
+    const user = renderDashboard();
+    await screen.findByText("Desenvolvedor Front-end");
+    const botao = screen.getByRole("button", { name: "Abrir menu" });
+
+    for (const aba of [
+      "Candidaturas",
+      "Meus Direitos",
+      "Meu Perfil",
+      "Início",
+    ]) {
+      await user.click(botao);
+      expect(botao).toHaveAttribute("aria-expanded", "true");
+      await user.click(screen.getByRole("button", { name: aba }));
+      expect(botao).toHaveAttribute("aria-expanded", "false");
+    }
   });
 });

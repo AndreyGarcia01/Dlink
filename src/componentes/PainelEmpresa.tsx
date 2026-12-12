@@ -22,7 +22,10 @@ const AREAS = [
 ];
 
 interface PainelEmpresaProps {
+  userName?: string;
+  userEmail?: string;
   onLogout: () => void;
+  onUpdateName?: (name: string) => void;
 }
 
 interface Job {
@@ -58,10 +61,18 @@ interface Application {
   };
 }
 
-function PainelEmpresa({ onLogout }: PainelEmpresaProps) {
+function PainelEmpresa({
+  userName = "",
+  userEmail = "",
+  onLogout,
+  onUpdateName,
+}: PainelEmpresaProps) {
+  const initial = userName.charAt(0).toUpperCase() || "E";
   const [activeTab, setActiveTab] = useState<
     "vagas" | "criar" | "candidatos" | "perfil"
   >("vagas");
+
+  const [menuAberto, setMenuAberto] = useState(false);
 
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
@@ -233,28 +244,46 @@ function PainelEmpresa({ onLogout }: PainelEmpresaProps) {
 
   return (
     <div className="dashboard-layout">
-      <aside className="dashboard-sidebar">
+      <aside className={`dashboard-sidebar ${menuAberto ? "menu-aberto" : ""}`}>
         <div className="sidebar-logo">
           <div className="mini-logo">D</div>
           <span className="mini-logo-text">D-Link</span>
+          <button
+            type="button"
+            className="menu-toggle"
+            aria-label={menuAberto ? "Fechar menu" : "Abrir menu"}
+            aria-expanded={menuAberto}
+            onClick={() => setMenuAberto(!menuAberto)}
+          >
+            ☰
+          </button>
         </div>
 
         <nav className="sidebar-nav">
           <button
             className={`nav-item ${activeTab === "vagas" ? "active" : ""}`}
-            onClick={() => setActiveTab("vagas")}
+            onClick={() => {
+              setActiveTab("vagas");
+              setMenuAberto(false);
+            }}
           >
             Minhas Vagas
           </button>
           <button
             className={`nav-item ${activeTab === "criar" ? "active" : ""}`}
-            onClick={novaVaga}
+            onClick={() => {
+              novaVaga();
+              setMenuAberto(false);
+            }}
           >
             Publicar Nova Vaga
           </button>
           <button
             className={`nav-item ${activeTab === "perfil" ? "active" : ""}`}
-            onClick={() => setActiveTab("perfil")}
+            onClick={() => {
+              setActiveTab("perfil");
+              setMenuAberto(false);
+            }}
           >
             Meu Perfil
           </button>
@@ -262,6 +291,13 @@ function PainelEmpresa({ onLogout }: PainelEmpresaProps) {
         </nav>
 
         <div className="sidebar-footer">
+          <div className="sidebar-user">
+            <div className="sidebar-avatar">{initial}</div>
+            <div>
+              <div className="sidebar-user-name">{userName}</div>
+              <div className="sidebar-user-email">{userEmail}</div>
+            </div>
+          </div>
           <button className="sidebar-logout" onClick={onLogout}>
             Sair
           </button>
@@ -659,7 +695,9 @@ function PainelEmpresa({ onLogout }: PainelEmpresaProps) {
         )}
 
         {}
-        {activeTab === "perfil" && <PerfilEmpresa />}
+        {activeTab === "perfil" && (
+          <PerfilEmpresa onUpdateName={onUpdateName} />
+        )}
       </main>
     </div>
   );
